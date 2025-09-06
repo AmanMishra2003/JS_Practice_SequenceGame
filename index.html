@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: grid;
+            place-items: center;
+            background-color: rgb(44, 44, 44);
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            max-height: 600px;
+            border-radius: 1em;
+            border: 2px solid white;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 5%;
+        }
+
+
+        /* animation */
+
+
+        .sequenceBoxContainers {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            /* width: 70vw; */
+        }
+
+        .box {
+            min-width: 200px;
+            height: 200px;
+            border: 2px solid white;
+            border-radius: 1rem;
+            text-align: center;
+            padding: 5%;
+        }
+
+        .box1 {
+            background-color: rgb(232, 81, 81);
+        }
+
+        .box2 {
+            background-color: rgb(81, 116, 232);
+        }
+
+        .box3 {
+            background-color: rgb(231, 238, 93);
+        }
+
+        .box4 {
+            background-color: rgb(145, 238, 74);
+        }
+
+        .button {
+            padding: 5px 20px;
+            border: none;
+            border-radius: .5em;
+        }
+
+        .button1 {
+            background-color: rgb(243, 173, 173);
+            transition: background-color 200ms;
+        }
+
+        .button2 {
+            background-color: rgb(184, 197, 240);
+            transition: background-color 200ms;
+        }
+
+        .button3 {
+            background-color: rgb(233, 237, 158);
+            transition: background-color 200ms;
+        }
+
+        .button4 {
+            background-color: rgb(186, 239, 144);
+            transition: background-color 200ms;
+        }
+
+        .button1:hover {
+            background-color: rgb(255, 63, 63);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .button2:hover {
+            background-color: rgb(63, 105, 243);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .button3:hover {
+            background-color: rgb(226, 236, 35);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .button4:hover {
+            background-color: rgb(130, 235, 44);
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* sequence css code  */
+
+        .colorSequenceContainer, .choosedSequenceBoxContainer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: none;
+        }
+
+        .sq,
+        .csq {
+            display: none;
+            width: 50px;
+            height: 50px;
+        }
+
+        .startButton {
+            padding: 10px 15px;
+            color: white;
+            background-color: rgb(90, 53, 255);
+            border-radius: .25rem;
+            border: 2px solid white;
+            width: 30%;
+        }
+
+        .startButton:hover {
+            border: 2px solid rgb(90, 53, 255);
+            background-color: rgb(44, 44, 44);
+        }
+
+        .notice{
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="heading">Sequence Game: ( <small>Level no</small> <span class="levels">Start</span>)</h1>
+    <div class="sequenceBoxContainers">
+        <div class="colorSequenceContainer">
+            <p class="notice">Given Sequence: </p>
+            <div class="sq sq1"></div>
+            <div class="sq sq2"></div>
+            <div class="sq sq3"></div>
+            <div class="sq sq4"></div>
+        </div>
+        <div class="choosedSequenceBoxContainer">
+            <p class="notice">Selected Sequence: </p>
+            <div class="csq csq1"></div>
+            <div class="csq csq2"></div>
+            <div class="csq csq3"></div>
+            <div class="csq csq4"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="box box1"><button class="button button1">1</button></div>
+        <div class="box box2"><button class="button button2">2</button></div>
+        <div class="box box3"><button class="button button3">3</button></div>
+        <div class="box box4"><button class="button button4">4</button></div>
+    </div>
+    <button class="startButton">Start</button>
+
+
+</body>
+
+</html>
+
+<script>
+    //declared Array
+    let colorSequenceArray = [];
+    let selectedSequenceOrder = [];
+
+    //all document selector
+    const sqBox = document.querySelectorAll(".sq");
+    const levels = document.querySelector(".levels");
+    const paragraph =  document.querySelectorAll(".notice")
+
+    //declared Variable
+    let currentLevel = 0;
+    let gameOver = false;
+    let gameStarted = false;
+
+    //num to color object
+    const numToColorCode = {
+        1: "red",
+        2: "blue",
+        3: "yellow",
+        4: "green"
+    }
+
+    //generating random number array
+    function generateRandomNumber() {
+        const randomNumber = Math.floor(Math.random() * (4)) + 1;
+        return randomNumber;
+    }
+    //array creating using random number
+    function creatingArray() {
+        for (let i = 0; i < 4; i++) {
+            colorSequenceArray[i] = generateRandomNumber();
+        }
+    }
+
+    //setting bgcolor of box according to array
+    function sequenceBoxColor() {
+        sqBox.forEach((element, i) => {
+            element.style.backgroundColor = numToColorCode[colorSequenceArray[i]];
+        })
+    }
+
+    creatingArray();
+    sequenceBoxColor();
+
+    //starting game 
+    document.querySelector('.startButton').addEventListener('click', () => {
+        gameStarted = true;
+        currentLevel = 1;
+        levels.innerHTML = currentLevel;
+        document.querySelector(".sq1").style.display = "block";
+        setTimeout(() => {
+            document.querySelector(".sq1").style.display = "none";
+        }, 500);
+    })
+
+    //sequence showing function
+    function squenceShowingFunction() {
+        if (currentLevel < 4) {
+            console.log("hii");
+            ++currentLevel;
+            console.log(currentLevel);
+            levels.innerHTML = currentLevel;
+            sqBox.forEach((element, i) => {
+                if (i < currentLevel) {
+                    element.style.display = "block";
+                    setTimeout(() => {
+                        element.style.display = "none";
+                    }, 100);
+                }
+            })
+        }
+    }
+    //checking arraySequence
+    function checkingSequence(arr1, arr2) {
+        let equalityArray = [];
+        console.log("hii");
+        for (let i = 0; i < currentLevel; i++) {
+            if (arr1[i] == arr2[i]) {
+                equalityArray.push(true);
+            } else {
+                equalityArray.push(false);
+            }
+        }
+
+        if (equalityArray.every(val => val === true)) {
+            if (equalityArray.length === 4) {
+                document.querySelector(".container").style.backgroundColor = "rgb(68, 135, 13)";
+                document.querySelector(".heading").innerHTML = "Winner!!";
+                gameStarted = false;
+                gameOver = true;
+
+                paragraph.forEach((el)=>{
+                    el.style.display = "block";
+                })
+
+                sqBox.forEach((element, i) => {
+                    element.style.display = "block";
+                })
+
+                document.querySelectorAll('.csq').forEach((element, i) => {
+                    element.style.backgroundColor = numToColorCode[Number(selectedSequenceOrder[i])];
+                    element.style.display = "block";
+                })
+            } else {
+                selectedSequenceOrder = [];
+                equalityArray = [];
+                squenceShowingFunction();
+            }
+
+        } else {
+            document.querySelector(".container").style.backgroundColor = "rgb(91, 46, 143)";
+            document.querySelector(".heading").innerHTML = "Loser!!";
+            gameOver = true;
+            gameStarted = false;
+             paragraph.forEach((el)=>{
+                    el.style.display = "block";
+                })
+
+            sqBox.forEach((element, i) => {
+                if (i < currentLevel) {
+                    element.style.display = "block";
+                }
+            })
+            
+            document.querySelectorAll('.csq').forEach((element, i) => {
+                element.style.backgroundColor = numToColorCode[Number(selectedSequenceOrder[i])];
+                element.style.display = "block";
+            })
+           
+
+        }
+    }
+
+    document.querySelectorAll(".button").forEach((element) => (
+        element.addEventListener('click', (el) => {
+
+            if (currentLevel > 0 && currentLevel < colorSequenceArray.length + 1) {
+                selectedSequenceOrder.push(el.srcElement.innerHTML);
+                if (selectedSequenceOrder.length === currentLevel) {
+                    checkingSequence(colorSequenceArray, selectedSequenceOrder);
+                }
+            }
+
+        })
+    ))
+
+    if (gameOver) {
+
+    }
+
+
+
+</script>
